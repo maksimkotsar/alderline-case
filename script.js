@@ -2,17 +2,23 @@
   const bar = document.querySelector('.bar');
   const burger = document.querySelector('.burger');
   const progress = document.querySelector('.progress');
+  const isRu = document.documentElement.lang.toLowerCase().startsWith('ru');
+  const labelOpen = isRu ? 'Открыть меню' : 'Open menu';
+  const labelClose = isRu ? 'Закрыть меню' : 'Close menu';
   function close() {
     bar.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
-    burger.setAttribute('aria-label', 'Open menu');
+    burger.setAttribute('aria-label', labelOpen);
   }
   burger.addEventListener('click', () => {
     const open = bar.classList.toggle('open');
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    burger.setAttribute('aria-label', open ? labelClose : labelOpen);
   });
   bar.querySelectorAll('.menu a').forEach(link => link.addEventListener('click', close));
+  document.addEventListener('click', e => {
+    if (bar.classList.contains('open') && !bar.contains(e.target)) close();
+  });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   function update() {
     const max = document.documentElement.scrollHeight - innerHeight;
